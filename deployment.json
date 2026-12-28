@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "version": "1.0.0",
-  "build": 28,
+  "build": 30,
   "source_repository": "karnauhov/ai11",
-  "source_sha": "7de81f5f99a6a8b594f26b63cfee2be12035002c",
-  "release_url": "https://github.com/karnauhov/ai11/releases/tag/auto-v1.0.0-b28-7de81f5f",
+  "source_sha": "1aa14b6e72eb322e295a5a9d1d1b3888c4bc5f33",
+  "release_url": "https://github.com/karnauhov/ai11/releases/tag/auto-v1.0.0-b30-1aa14b6e",
   "web_package": {
-    "name": "ai11-web-1.0.0+28.zip",
-    "sha256": "752fa0b16c4bc928833edce62d9b1e1efd81e03f204a13ae5db2bf3987fa700d"
+    "name": "ai11-web-1.0.0+30.zip",
+    "sha256": "465732475469427b9f650347b3ac3fb64c9dd75ad65e533875853cc7e85c2941"
   },
-  "main_dart_js_sha256": "21046f54d2817d806cc27e717bbeb518f6ec11853e302e5b89f413ddc6511168"
+  "main_dart_js_sha256": "0ff966288b97837f3afc54258694fdafdc34155cb20d1c18f0c7c22615b66c56"
 }
