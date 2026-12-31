@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI11 | YouTube</title>
+  <style>
+    html, body, iframe { display:block; margin:0; width:100%; height:100%; border:0; background:#000; }
+  </style>
+</head>
+<body>
+  <div id="player"></div>
+  <script>
+    // The host creates this document only after a click.
+    const id = new URLSearchParams(location.search).get('v');
+    function report(event) {
+      document.title = 'ai11:' + event;
+      if (parent !== window) parent.postMessage(event, location.origin);
+    }
+    function onYouTubeIframeAPIReady() {
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(id || '')) return report('error');
+      const player = new YT.Player('player', {
+        host: 'https://www.youtube-nocookie.com',
+        width: '100%', height: '100%', videoId: id,
+        playerVars: {origin: location.origin, playsinline: 1, rel: 0, controls: 1},
+        events: {
+          onReady({target}) {
+            report('ready');
+            if (!document.hidden) target.playVideo();
+          },
+          onStateChange({data}) {
+            if (data === YT.PlayerState.ENDED) report('ended');
+          },
+          onError() { report('error'); }
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && player.pauseVideo) player.pauseVideo();
+      });
+      document.addEventListener('fullscreenchange', () =>
+        report(document.fullscreenElement ? 'fullscreen' : 'inline'));
+    }
+  </script>
+  <script src="https://www.youtube.com/iframe_api" onerror="report('error')"></script>
+</body>
+</html>
